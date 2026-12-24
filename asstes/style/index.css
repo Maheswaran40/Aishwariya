@@ -1,0 +1,144 @@
+/* Display*/
+
+/* inline , block , inline-block , flex, grid  */
+body {
+  margin: 0;
+}
+
+:root{
+    --primary-color:green;
+    --secondary-color:rgb(230, 129, 129);
+    --primary-margin : 20px;
+}
+
+
+
+nav {
+  background-color: var(--primary-color);
+  height: 100px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0px 20px;
+  align-items: center;
+  transition: 2s linear ;
+  /* transition-duration: ; */
+  /* transition-timing-function:li ; */
+}
+nav:hover{
+    background-color: gray;
+}
+
+#nav-link {
+  width: 200px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.product-grid{
+    background-color: var(--primary-color);
+    height: 300px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    column-gap: 20px;
+    row-gap: 20px;
+    /* overflow: hidden; */
+}
+.product-child{
+    background-color: rgb(124, 244, 124);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.pro-detils{
+    position: absolute;
+    bottom: 30px;
+    left: 45px;
+}
+#click{
+    border: 0;
+    padding: 10px;
+    border-radius: 9px;
+    background-color: aqua;
+    /* box-shadow: x-axis y-axis weight color; */
+    box-shadow: 12px 12px 20px black;
+    text-shadow: 2px 2px 2px black;
+}
+
+.circle{
+    display: flex;
+    justify-content: center;
+}
+.circle div{
+     background-color: red;
+     height: 300px;
+    color: white;
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    border-radius: 100%;
+    align-items: center;
+    transition: 0.2s linear;
+    animation:circle 5s linear infinite alternate;
+
+}
+.circle div:hover{
+    /* transform: translateY(50px); */
+    /* transform: scale(0.5); */
+    /* transform: rotateZ(70deg); */
+}
+
+@keyframes circle {
+  0%{
+    background-color: red;
+    transform: translateX(-300px) rotateZ(0deg);
+  }
+
+  25%{
+    background-color: yellow;
+    transform: translateX(-200px) rotateZ(90deg);
+
+  }
+  50%{
+    background-color: blue;
+    transform: translateX(-100px) rotateZ(180deg);
+
+  }
+  75%{
+    background-color: violet;
+    transform: translateX(0px) rotateZ(360deg);
+
+  }
+  100%{
+    background-color: green;
+    transform: translateX(100px) rotateZ(0deg);
+
+    }
+
+}
+
+
+
+
+@media (max-width:425px) {
+    
+     .product-grid{
+        grid-template-columns:1fr;
+        height: fit-content;
+    }
+}
+
+
+@media (min-width:426px) and (max-width:768px) {
+    
+    .product-grid{
+        height: fit-content;
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+
+
+/* transition , Transform {translate-movement ,scale -Zoom in /out,rotate} */ 
